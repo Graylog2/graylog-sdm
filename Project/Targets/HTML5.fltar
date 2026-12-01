@@ -1,15 +1,61 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <CatapultTarget
   Version="2"
-	Comment="MadCap HTML5 Target"
-	Type="WebHelp2"
-	Destinations=""
-  ShowMadCapBacklink="true"
+  Comment="New Target"
+  Type="WebHelp2"
+  Destinations=""
   GlossaryTermConversion="marked"
-  ResolveCssVariables="true">
+  MasterToc="/Project/TOCs/TOC.fltoc"
+  ConditionTagExpression="include[Features.GCS or &quot;Graylog Versions.Graylog 7-1&quot;], exclude[Default.Draft or Default.Review or Features.GL-Cloud]"
+  EquationsOutputType="PNG"
+  MasterPage="/Content/Resources/TemplatePages/Other-Topics.flmsp"
+  ExcludeUnreferencedContent="true"
+  TopNavTocPath="true"
+  ReplaceSpacesWithUnderscores="true"
+  DefaultUrl="/Content/Home.htm"
+  MasterStylesheet="/Content/Resources/Stylesheets/Styles.css"
+  MasterStylesheetOverride="false"
+  TopicToolbarSkin="/Project/Skins/Toolbar.flskn"
+  ShowMadCapBacklink="false"
+  Skin="/Project/Skins/Side-Navigation.flskn"
+  MakeFileLowerCase="true"
+  MoveOutputContentToRoot="true"
+  EnableSitemap="true"
+  SitemapWebUrl="https://go2docs.graylog.org/current/"
+  OutputAnalyticsServer="https://api.madcapcentral.com/"
+  LiveHelpType="Central"
+  OutputAnalyticsKey="a843a72e-f8cd-463c-88c3-95cd9458e691"
+  OutputAnalyticsLicenseId="22959">
+  <MetaTagList>
+    <meta
+      name="Videos"
+      content=""
+      metaTagSet="ResourceVideos.flmeta" />
+  </MetaTagList>
   <PrintedOutput
     CollapseMargins="true"
     GenerateTOCProxy="true"
     GenerateIndexProxy="true"
-    GenerateGlossaryProxy="true"/>
+    GenerateGlossaryProxy="true" />
+  <Destinations>
+    <Destination
+      Link="/Destinations/Central.fldes"
+      Publish="true"
+      IsResource="true" />
+  </Destinations>
+  <MicroContentSearch>
+    <FeaturedSnippets
+      type="SelectedFiles"
+      numberOfResults="1">
+      <microContentSubset>
+        <file
+          link="/Content/Resources/MicroContent/SearchContentGeneral.flmco" />
+      </microContentSubset>
+    </FeaturedSnippets>
+    <KnowledgePanel
+      type="Empty"
+      numberOfResults="1">
+      <microContentSubset />
+    </KnowledgePanel>
+  </MicroContentSearch>
 </CatapultTarget>
