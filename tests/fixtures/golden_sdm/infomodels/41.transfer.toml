@@ -1,0 +1,37 @@
+type = "gim"
+
+# A second category, so outputs show category ordering and a category with no
+# summaries, indicators or recommended fields.
+[transfer]
+name = "transfer"
+code = 41
+description = "Made-up file transfer events."
+required_fields = ["file_name"]
+recommended_fields = []
+optional_fields = []
+
+[transfer.subcategories]
+
+[transfer.subcategories.01]
+name = "upload"
+description = "A file was uploaded."
+class = "network"
+required_fields = []
+recommended_fields = ["file_size", "process_hash_*"]
+optional_fields = []
+
+[transfer.subcategories.01.event_type_codes]
+00.name = "file uploaded"
+00.description = "A file was uploaded."
+
+[transfer.subcategories.99]
+name = "default"
+description = "Transfer events that fit no other subcategory."
+class = "network"
+required_fields = []
+recommended_fields = []
+optional_fields = []
+
+[transfer.subcategories.99.event_type_codes]
+99.name = "transfer event"
+99.description = "A generic transfer event."

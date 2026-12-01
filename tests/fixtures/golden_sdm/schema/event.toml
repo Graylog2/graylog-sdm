@@ -1,0 +1,11 @@
+type = "field_schema"
+
+[event]
+description = "Event metadata."
+entity_type = "top"
+
+[[event.fields]]
+field_suffix = "outcome"
+example_values = "success, failure"
+field_type = "keyword"
+description = "Outcome of the event."

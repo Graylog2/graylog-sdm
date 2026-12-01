@@ -1,0 +1,23 @@
+type = "field_schema"
+
+# Per-entity MadCap config under the plugin's full module path, which the plugin reads
+# today: the user page uses this column order. See follow-up F16.
+[user]
+description = "The user involved in the event."
+entity_type = "top"
+
+[user.meta.plugin_config."build_sdm.output_plugins.madcap_html_output.plugin.MadcapHtmlOutput"]
+field_column_order = ["field_suffix", "description", "example_values", "field_type"]
+
+[[user.fields]]
+field_suffix = "name"
+example_values = "alice"
+field_type = "keyword"
+description = "User name."
+
+[[user.fields]]
+field_suffix = "id"
+# Required for now: MadCap fails on a field without example_values (follow-up F22).
+example_values = ""
+field_type = "keyword"
+description = "User ID, with empty example values."

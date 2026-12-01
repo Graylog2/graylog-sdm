@@ -1,0 +1,17 @@
+type = "field_schema"
+
+[host]
+description = "The host involved in the event."
+entity_type = "top"
+
+[[host.fields]]
+field_suffix = "hostname"
+example_values = "host01"
+field_type = "keyword/lowercase"
+description = "Host name."
+
+[[host.fields]]
+field_suffix = "ip"
+example_values = "10.0.0.1"
+field_type = "ip"
+description = "Host IP address."

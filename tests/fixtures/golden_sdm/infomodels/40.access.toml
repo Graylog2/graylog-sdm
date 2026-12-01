@@ -1,0 +1,91 @@
+type = "gim"
+
+# Covers:
+# - category-level fields in all three tiers, inherited by every subcategory
+# - a subcategory that makes a category field stricter (two rows in the field mapping CSV)
+# - a subcategory-only field, and a field with no schema entry that the field mapping
+#   plugin config exempts (source)
+# - a wildcard optional field that expands across a sub-field group (file_hash_*)
+# - subcategories with and without a class, and several event types per subcategory
+# - summary views with default_indicator and with indicator_template
+# - Markdown in descriptions (lists, inline code, emphasis)
+[access]
+name = "access"
+code = 40
+description = """
+The Access category covers made-up access events for the golden tests.
+
+- It uses a **list**,
+- `inline code`, and *emphasis*.
+"""
+required_fields = ["user_name"]
+recommended_fields = ["host_hostname"]
+optional_fields = ["file_hash_*"]
+
+[[access.summaries]]
+template_id = "accessCategory"
+summary = "[{gim_event_type}] user_name:{user_name} | host_hostname:{host_hostname}"
+title = "Access category template"
+description = "Access category message template."
+
+[[access.indicators]]
+type = "accessOutcome"
+title = "Access outcome indicator"
+description = "Sets every indicator list."
+indicator = "event_outcome"
+default_indicator = "info"
+success = ["success"]
+danger = ["failure"]
+info = ["unknown"]
+warning = ["partial"]
+primary = ["pending"]
+default = ["other"]
+
+[access.subcategories]
+
+[access.subcategories.00]
+name = "login"
+description = "A user logged in."
+class = "identity"
+required_fields = ["host_hostname", "event_outcome"]
+recommended_fields = ["source"]
+optional_fields = []
+
+summary.title = "accessLoginSummary"
+summary.description = "Access login."
+summary.summary_template = "summaryTemplate.accessCategory"
+summary.indicator_template = "indicatorTemplate.accessOutcome"
+
+[access.subcategories.00.event_type_codes]
+00.name = "login succeeded"
+00.description = "A login succeeded."
+01.name = "login failed"
+01.description = "A login failed."
+
+[access.subcategories.05]
+name = "read"
+description = "A file was read."
+required_fields = []
+recommended_fields = ["file_path"]
+optional_fields = ["process_pid"]
+
+summary.title = "accessReadSummary"
+summary.description = "Access read."
+summary.summary_template = "summaryTemplate.accessCategory"
+summary.default_indicator = "default"
+
+[access.subcategories.05.event_type_codes]
+00.name = "file read"
+00.description = "A file was read."
+
+[access.subcategories.99]
+name = "default"
+description = "Access events that fit no other subcategory."
+class = "identity"
+required_fields = []
+recommended_fields = []
+optional_fields = []
+
+[access.subcategories.99.event_type_codes]
+99.name = "access event"
+99.description = "A generic access event."

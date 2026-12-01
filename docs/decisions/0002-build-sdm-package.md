@@ -20,4 +20,4 @@ Date: 2026-11-17
 - One command builds everything, locally and in CI.
 - Code and docs keep using "GIM" for the model; only package, CLI, and module names change.
 - A pydantic v2 migration needs its own decision later.
-- Output changes are reviewable: `tests/golden/` holds snapshots of the non-MadCap plugin output built from the live data, and a change that alters output must update them (`pytest --update-golden`) in the same commit.
+- Output changes are reviewable: `tests/golden/live/` holds snapshots of the non-MadCap plugin output built from the live data, `tests/golden/fixture/` holds every plugin's output built from a small fixed dataset (follow-up F1), and a change that alters output must update them (`pytest --update-golden`) in the same commit.
