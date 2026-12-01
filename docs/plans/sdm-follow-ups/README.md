@@ -29,7 +29,7 @@ The migration is done (2026-11-20), so each Target below is for the remaining wo
 | F11 | Collapse generated output in PR diffs | Low | Done | | No |
 | F12 | Check that taplo preserves multiline strings | Low | Done | | No |
 | F13 | Fix the field-schema index stylesheet path | Low | Done | | No |
-| F14 | Replace non-ASCII characters in SDM meta text | Low | Open | Any time | No |
+| F14 | Replace non-ASCII characters in SDM meta text | Low | Done | | No |
 | F15 | Review `system_time` required `user_name` | Medium | Open | After F2's versioning policy | Yes: field classification |
 | F16 | Per-entity MadCap config is keyed by module path, so `alert.toml`'s block is ignored | Medium | Open | Any time | Yes: key format |
 | F17 | Decide whether to narrow `allowed_field_types` | Low | Open | After F2's versioning policy | Yes: SDM change policy |
@@ -245,6 +245,8 @@ Suggested order:
 - Classify as additive (no meaning change).
 
 **Done when:** `build-sdm validate` with no base ref reports no `ascii-meta` violations.
+
+**Status:** done (2026-12-01). The 28 `ascii-meta` violations in 15 files are fixed: curly apostrophes became `'`, curly quotes inside double-quoted strings became `'`, em dashes became ` - `, and the arrow became `->`. The two em dashes in `gim.config.toml`'s documentation sections, which `ascii-meta` doesn't check, are fixed too. No meaning changed. `Content/SDM/` changed only in the affected text, and the `JsonFileOutput` golden snapshot was refreshed.
 
 ## F15. Review `system_time` required `user_name`
 

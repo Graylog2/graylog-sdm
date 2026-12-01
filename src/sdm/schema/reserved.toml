@@ -4,7 +4,7 @@ type = "field_schema"
 [reserved]
 title = "Reserved Fields"
 description = """
-Reserved fields are top-level field names that are not prefixed by an entity name — they are used exactly as named on every normalized event. They are populated by Graylog itself (`timestamp`, `message`, `source`) or set directly by Illuminate content pack pipelines (`sdm_version`), and should not be reused or repurposed by pack authors for other purposes.
+Reserved fields are top-level field names that are not prefixed by an entity name - they are used exactly as named on every normalized event. They are populated by Graylog itself (`timestamp`, `message`, `source`) or set directly by Illuminate content pack pipelines (`sdm_version`), and should not be reused or repurposed by pack authors for other purposes.
 """
 
 # Entity types are:

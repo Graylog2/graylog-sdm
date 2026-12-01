@@ -122,5 +122,5 @@ summary.default_indicator = "default"
 00.description = """
 An HTTP communication observed at or relayed through a proxy system. This may include requests and responses
 logged by forward proxies, reverse proxies, web gateways, or content filters, often with additional metadata
-about the proxy’s action (such as allow, block, or redirect).
+about the proxy's action (such as allow, block, or redirect).
 """

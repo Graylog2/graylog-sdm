@@ -8,7 +8,7 @@ The `destination` fields describe the target system, device, or endpoint involve
 
 ## Design and Usage
 
-`destination` represents the endpoint context of an event and is used to capture identifying, network, and system-level attributes of the target environment. It provides a normalized view of where data, connections, or operations are directed — whether to a physical host, virtual machine, cloud service, or logical network zone. These fields are typically modeled symmetrically with the `source` entity to describe bidirectional communication or relational event structures.
+`destination` represents the endpoint context of an event and is used to capture identifying, network, and system-level attributes of the target environment. It provides a normalized view of where data, connections, or operations are directed - whether to a physical host, virtual machine, cloud service, or logical network zone. These fields are typically modeled symmetrically with the `source` entity to describe bidirectional communication or relational event structures.
 
 ## Common Use Cases
 

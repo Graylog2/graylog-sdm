@@ -10,7 +10,7 @@ Each `alert` field provides a consistent structure for representing vendor-speci
 
 ## Design and Usage
 
-The `alert` fields are **top-level** and are not appended to other field entities. They describe intrinsic alert metadata, including the alert’s classification, the indicators that triggered it, and the signature or definition set version that produced the detection.
+The `alert` fields are **top-level** and are not appended to other field entities. They describe intrinsic alert metadata, including the alert's classification, the indicators that triggered it, and the signature or definition set version that produced the detection.
 
 Key design principles include:
 
@@ -22,13 +22,13 @@ Key design principles include:
 
 ## Common Use Cases
 
-- **Threat correlation** — Use `alert_category` and `alert_indicator` to align detections 
+- **Threat correlation** - Use `alert_category` and `alert_indicator` to align detections 
   from multiple sources.
-- **Detection analytics** — Filter or group alerts by `alert_definitions_version` to evaluate 
+- **Detection analytics** - Filter or group alerts by `alert_definitions_version` to evaluate 
   detection coverage or outdated signature sets.
-- **Incident investigation** — Combine `alert_*` fields with `event_*` and `source_*` fields 
+- **Incident investigation** - Combine `alert_*` fields with `event_*` and `source_*` fields 
   to reconstruct what triggered an alert and where it originated.
-- **Reporting and trend analysis** — Aggregate alerts by category, indicator type, or version 
+- **Reporting and trend analysis** - Aggregate alerts by category, indicator type, or version 
   to identify recurring threats or detection gaps.
 
 ## Integration Context

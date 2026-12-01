@@ -48,7 +48,7 @@ summary.default_indicator = "default"
 [name_resolution.subcategories.02]
 name = "dns answer"
 description = """
-DNS answer events represent a server’s response to a DNS query.
+DNS answer events represent a server's response to a DNS query.
 Responses may indicate successful resolution (e.g., returning an IP address)
 or negative results such as NXDOMAIN or SERVFAIL, which are still considered valid answers.
 
