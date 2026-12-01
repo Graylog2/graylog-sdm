@@ -91,7 +91,7 @@ optional_fields = []
 name = "email"
 description = """
 Email quarantined events represent messages that were delivered to a secure holding area
-instead of reaching the intended recipient’s inbox. Quarantine is typically used by
+instead of reaching the intended recipient's inbox. Quarantine is typically used by
 email security gateways or filtering systems to isolate messages suspected of containing
 spam, phishing content, or malware.
 

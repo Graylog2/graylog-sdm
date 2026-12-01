@@ -6,12 +6,12 @@
     </head>
     <body>
         <h1>GIM Category: audit</h1>
-        <p>The Audit category includes events that describe the health, configuration, and integrity of a system’s auditing subsystem. 
+        <p>The Audit category includes events that describe the health, configuration, and integrity of a system's auditing subsystem. 
 These events indicate whether the audit service is running, if its policies have changed, or if audit logs have been cleared or corrupted. 
 Unlike user activity logs, audit category events reflect the state of the mechanisms that record and preserve those logs. 
 Monitoring these events is critical for ensuring compliance, detecting tampering, and verifying that audit controls remain active and trustworthy.</p>
         <h2>integrity</h2>
-        <p>Events that report on the integrity or preservation of a system’s audit trail. 
+        <p>Events that report on the integrity or preservation of a system's audit trail. 
         These messages indicate that audit data has been deleted, cleared, or otherwise modified in a way that could impact 
         the completeness or reliability of audit records. 
         Integrity events differ from audit service state changes in that they focus on the audit log content itself, 
@@ -62,9 +62,9 @@ Monitoring these events is critical for ensuring compliance, detecting tampering
         </tbody>
     </table>
         <h2>state</h2>
-        <p>Events that describe the operational state of a system’s audit subsystem, such as when the audit service starts, stops, or encounters an error. 
+        <p>Events that describe the operational state of a system's audit subsystem, such as when the audit service starts, stops, or encounters an error. 
         These events reflect whether the auditing process responsible for generating or storing audit logs is running and functioning properly. 
-        Monitoring these state transitions is essential for ensuring audit continuity — if the audit service is stopped or fails, no further audit data can be collected.</p>
+        Monitoring these state transitions is essential for ensuring audit continuity - if the audit service is stopped or fails, no further audit data can be collected.</p>
         <h4>Required Fields</h4>
         <ul>
             <li><code class="linecode">source</code></li>
@@ -104,7 +104,7 @@ Monitoring these events is critical for ensuring compliance, detecting tampering
     </td>
                 <td class="TableStyle-Alternate-Row-Color-BodyE-Column1-Body1"><p>audit service started</p>
     </td>
-                <td class="TableStyle-Alternate-Row-Color-BodyD-Column1-Body1"><p>The system’s auditing component or service has started successfully. 
+                <td class="TableStyle-Alternate-Row-Color-BodyD-Column1-Body1"><p>The system's auditing component or service has started successfully. 
     This indicates that audit collection and logging have resumed after being stopped or unavailable.</p>
     </td>
             </tr>
@@ -118,7 +118,7 @@ Monitoring these events is critical for ensuring compliance, detecting tampering
     </td>
                 <td class="TableStyle-Alternate-Row-Color-BodyE-Column1-Body2"><p>audit service stopped</p>
     </td>
-                <td class="TableStyle-Alternate-Row-Color-BodyD-Column1-Body2"><p>The system’s auditing component or service has stopped. 
+                <td class="TableStyle-Alternate-Row-Color-BodyD-Column1-Body2"><p>The system's auditing component or service has stopped. 
     While this may occur during normal maintenance, it can also indicate that auditing has been disabled or disrupted.</p>
     </td>
             </tr>
@@ -139,10 +139,10 @@ Monitoring these events is critical for ensuring compliance, detecting tampering
         </tbody>
     </table>
         <h2>policy</h2>
-        <p>Events that describe changes to the system’s audit configuration or policies. 
+        <p>Events that describe changes to the system's audit configuration or policies. 
         Audit policy events occur when administrators modify which activities are audited, 
         how audit data is retained, or where it is stored. 
-        These changes can significantly affect visibility and compliance posture — 
+        These changes can significantly affect visibility and compliance posture - 
         for example, disabling process tracking or account logon auditing reduces the scope of collected evidence. 
         Policy change events should be closely monitored and correlated with administrative actions to detect unauthorized modifications.</p>
         <h4>Required Fields</h4>
@@ -184,7 +184,7 @@ Monitoring these events is critical for ensuring compliance, detecting tampering
     </td>
                 <td class="TableStyle-Alternate-Row-Color-BodyB-Column1-Body1"><p>audit policy changed</p>
     </td>
-                <td class="TableStyle-Alternate-Row-Color-BodyA-Column1-Body1"><p>The system’s audit configuration or policy was modified. 
+                <td class="TableStyle-Alternate-Row-Color-BodyA-Column1-Body1"><p>The system's audit configuration or policy was modified. 
     This may include enabling or disabling audit categories, changing log retention settings, or altering audit destinations. 
     Such changes can affect what events are captured and should be reviewed for authorization and compliance.</p>
     </td>

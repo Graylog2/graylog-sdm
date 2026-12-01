@@ -89,7 +89,7 @@ name = "state"
 description = """
 Events that describe the operational state or state transitions of named pipes. 
 These include successful or attempted connections between processes using pipes for communication. 
-State events are important for understanding active IPC behavior — for example, 
+State events are important for understanding active IPC behavior - for example, 
 when a process begins or ends communication through an existing pipe. 
 Tracking state changes can help detect unexpected or unauthorized interprocess connections.
 """

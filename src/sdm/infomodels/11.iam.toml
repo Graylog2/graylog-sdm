@@ -87,7 +87,7 @@ description = """
 Object modify events capture changes to IAM objects such as user accounts or groups. These include updates to account properties, group properties, privilege assignments or removals, password changes or resets, and group membership changes. 
 
 Mapping guidance:
-- Use this subcategory for modifications that alter an account’s attributes or group relationships without creating, deleting, enabling, or disabling the object.
+- Use this subcategory for modifications that alter an account's attributes or group relationships without creating, deleting, enabling, or disabling the object.
 - Privilege assignments and removals, group membership changes, and password resets should all be mapped here.
 - Use object enable/disable for changes to account status, and object delete for removal of objects.
 """
@@ -208,7 +208,7 @@ summary.default_indicator = "default"
 
 [iam.subcategories.95.event_type_codes]
 00.name = "group membership enumerated"
-00.description = "A group’s members were enumerated"
+00.description = "A group's members were enumerated"
 
 
 [iam.subcategories.99]

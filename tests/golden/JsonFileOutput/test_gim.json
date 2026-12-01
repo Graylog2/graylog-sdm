@@ -72,9 +72,9 @@
             "type": "paragraphs",
             "section_header": "About Graylog Information Models",
             "content": [
-              "The Graylog Information Model (GIM) is a structured system for categorizing and normalizing event log messages. Each GIM category defines a consistent way to describe related events \u2014 for example, authentication activity, identity and access management changes, or network communications.",
+              "The Graylog Information Model (GIM) is a structured system for categorizing and normalizing event log messages. Each GIM category defines a consistent way to describe related events - for example, authentication activity, identity and access management changes, or network communications.",
               "GIM is tightly integrated with the Graylog Field Mapping Schema. The schema provides normalized field names (such as `source_ip` or `user_name`), while GIM organizes those fields into categories and subcategories that describe the meaning of an event log message. Together, they provide a common language for working with security and operational data across different platforms.",
-              "Illuminate content \u2014 including dashboards, reports, and alerts \u2014 is built on top of GIM. By standardizing both the fields and the event categories, GIM ensures that content works consistently across vendor-specific event logs, allowing analysts to focus on what happened rather than how each vendor logs it.",
+              "Illuminate content - including dashboards, reports, and alerts - is built on top of GIM. By standardizing both the fields and the event categories, GIM ensures that content works consistently across vendor-specific event logs, allowing analysts to focus on what happened rather than how each vendor logs it.",
               "The GIM can be understood as an information modeling layer: it abstracts diverse vendor log formats into a consistent, structured schema. This aligns raw event log messages with normalized categories, subcategories, and event type codes that describe the semantics of the activity.",
               "Field tiers (required, recommended, optional) reflect a deliberate least-common-denominator approach. Required fields are those nearly universal across event sources, ensuring that dashboards, alerts, and reports work consistently. Recommended and optional fields preserve vendor richness without making content brittle or dependent on data that may not always exist.",
               "This design represents a trade-off. Normalization simplifies multi-vendor analysis but may collapse vendor-specific detail. Optional fields capture that detail, but content built on them risks fragmentation. For cross-platform consistency, content should rely heavily on required fields, while recommended fields can be used to enhance content when present, but should not be treated as universally available. Optional fields provide depth in environments where they are available.",
@@ -462,7 +462,7 @@
         },
         "10": {
           "name": "object modify",
-          "description": "Object modify events capture changes to IAM objects such as user accounts or groups. These include updates to account properties, group properties, privilege assignments or removals, password changes or resets, and group membership changes. \n\nMapping guidance:\n- Use this subcategory for modifications that alter an account\u2019s attributes or group relationships without creating, deleting, enabling, or disabling the object.\n- Privilege assignments and removals, group membership changes, and password resets should all be mapped here.\n- Use object enable/disable for changes to account status, and object delete for removal of objects.\n",
+          "description": "Object modify events capture changes to IAM objects such as user accounts or groups. These include updates to account properties, group properties, privilege assignments or removals, password changes or resets, and group membership changes. \n\nMapping guidance:\n- Use this subcategory for modifications that alter an account's attributes or group relationships without creating, deleting, enabling, or disabling the object.\n- Privilege assignments and removals, group membership changes, and password resets should all be mapped here.\n- Use object enable/disable for changes to account status, and object delete for removal of objects.\n",
           "required_fields": [
             "source_user_name",
             "user_name"
@@ -589,7 +589,7 @@
           "event_type_codes": {
             "00": {
               "name": "group membership enumerated",
-              "description": "A group\u2019s members were enumerated"
+              "description": "A group's members were enumerated"
             }
           }
         },
@@ -883,7 +883,7 @@
         },
         "15": {
           "name": "email",
-          "description": "Email quarantined events represent messages that were delivered to a secure holding area\ninstead of reaching the intended recipient\u2019s inbox. Quarantine is typically used by\nemail security gateways or filtering systems to isolate messages suspected of containing\nspam, phishing content, or malware.\n\nThese events are important for investigations because they indicate suspicious messages\nthat bypassed outright blocking or rejection but were still prevented from reaching end users.\nAnalysts may review quarantined messages to confirm malicious content or release them if safe.\n",
+          "description": "Email quarantined events represent messages that were delivered to a secure holding area\ninstead of reaching the intended recipient's inbox. Quarantine is typically used by\nemail security gateways or filtering systems to isolate messages suspected of containing\nspam, phishing content, or malware.\n\nThese events are important for investigations because they indicate suspicious messages\nthat bypassed outright blocking or rejection but were still prevented from reaching end users.\nAnalysts may review quarantined messages to confirm malicious content or release them if safe.\n",
           "required_fields": [],
           "recommended_fields": [],
           "optional_fields": [],
@@ -962,7 +962,7 @@
         },
         "02": {
           "name": "dns answer",
-          "description": "DNS answer events represent a server\u2019s response to a DNS query.\nResponses may indicate successful resolution (e.g., returning an IP address)\nor negative results such as NXDOMAIN or SERVFAIL, which are still considered valid answers.\n\nCapturing both successful and unsuccessful responses allows analysts to track resolution outcomes,\ndetect attempts to reach malicious or non-existent domains, and troubleshoot connectivity problems.\n",
+          "description": "DNS answer events represent a server's response to a DNS query.\nResponses may indicate successful resolution (e.g., returning an IP address)\nor negative results such as NXDOMAIN or SERVFAIL, which are still considered valid answers.\n\nCapturing both successful and unsuccessful responses allows analysts to track resolution outcomes,\ndetect attempts to reach malicious or non-existent domains, and troubleshoot connectivity problems.\n",
           "class": "protocol",
           "required_fields": [
             "query_response"
@@ -1376,7 +1376,7 @@
           "event_type_codes": {
             "00": {
               "name": "http proxied communication",
-              "description": "An HTTP communication observed at or relayed through a proxy system. This may include requests and responses\nlogged by forward proxies, reverse proxies, web gateways, or content filters, often with additional metadata\nabout the proxy\u2019s action (such as allow, block, or redirect).\n"
+              "description": "An HTTP communication observed at or relayed through a proxy system. This may include requests and responses\nlogged by forward proxies, reverse proxies, web gateways, or content filters, often with additional metadata\nabout the proxy's action (such as allow, block, or redirect).\n"
             }
           }
         }
@@ -1785,7 +1785,7 @@
         },
         "10": {
           "name": "configuration",
-          "description": "Events indicating that a system service or daemon configuration was modified or a change was requested. \nThis may include adjustments to startup parameters, dependencies, execution credentials, \nor the service\u2019s run mode (for example, automatic vs. manual start). \nThese events describe the intent to alter configuration settings; the `event_outcome` field \nshould be used to determine whether the change succeeded or failed.\n",
+          "description": "Events indicating that a system service or daemon configuration was modified or a change was requested. \nThis may include adjustments to startup parameters, dependencies, execution credentials, \nor the service's run mode (for example, automatic vs. manual start). \nThese events describe the intent to alter configuration settings; the `event_outcome` field \nshould be used to determine whether the change succeeded or failed.\n",
           "class": "endpoint",
           "required_fields": [
             "user_name",
@@ -1808,7 +1808,7 @@
         },
         "15": {
           "name": "state",
-          "description": "Events representing attempts to change the state of a system service or daemon. \nThis includes installing or removing a service, as well as enabling or disabling it \nwithin the operating system\u2019s service management framework. \nThe state subcategory captures lifecycle transitions that affect whether a service exists \nor is allowed to run, but not its runtime configuration parameters. \nThe `event_outcome` field should indicate whether the state change succeeded or failed.\n",
+          "description": "Events representing attempts to change the state of a system service or daemon. \nThis includes installing or removing a service, as well as enabling or disabling it \nwithin the operating system's service management framework. \nThe state subcategory captures lifecycle transitions that affect whether a service exists \nor is allowed to run, but not its runtime configuration parameters. \nThe `event_outcome` field should indicate whether the state change succeeded or failed.\n",
           "class": "endpoint",
           "required_fields": [],
           "recommended_fields": [],
@@ -1867,7 +1867,7 @@
     "audit": {
       "name": "audit",
       "code": "22",
-      "description": "The Audit category includes events that describe the health, configuration, and integrity of a system\u2019s auditing subsystem. \nThese events indicate whether the audit service is running, if its policies have changed, or if audit logs have been cleared or corrupted. \nUnlike user activity logs, audit category events reflect the state of the mechanisms that record and preserve those logs. \nMonitoring these events is critical for ensuring compliance, detecting tampering, and verifying that audit controls remain active and trustworthy.\n",
+      "description": "The Audit category includes events that describe the health, configuration, and integrity of a system's auditing subsystem. \nThese events indicate whether the audit service is running, if its policies have changed, or if audit logs have been cleared or corrupted. \nUnlike user activity logs, audit category events reflect the state of the mechanisms that record and preserve those logs. \nMonitoring these events is critical for ensuring compliance, detecting tampering, and verifying that audit controls remain active and trustworthy.\n",
       "required_fields": [
         "source"
       ],
@@ -1902,7 +1902,7 @@
       "subcategories": {
         "00": {
           "name": "integrity",
-          "description": "Events that report on the integrity or preservation of a system\u2019s audit trail. \nThese messages indicate that audit data has been deleted, cleared, or otherwise modified in a way that could impact \nthe completeness or reliability of audit records. \nIntegrity events differ from audit service state changes in that they focus on the audit log content itself, \nnot the operational status of the audit subsystem. \nSuch events are critical for detecting potential tampering or attempts to conceal activity.\n",
+          "description": "Events that report on the integrity or preservation of a system's audit trail. \nThese messages indicate that audit data has been deleted, cleared, or otherwise modified in a way that could impact \nthe completeness or reliability of audit records. \nIntegrity events differ from audit service state changes in that they focus on the audit log content itself, \nnot the operational status of the audit subsystem. \nSuch events are critical for detecting potential tampering or attempts to conceal activity.\n",
           "class": "endpoint",
           "required_fields": [
             "vendor_event_action"
@@ -1924,7 +1924,7 @@
         },
         "01": {
           "name": "state",
-          "description": "Events that describe the operational state of a system\u2019s audit subsystem, such as when the audit service starts, stops, or encounters an error. \nThese events reflect whether the auditing process responsible for generating or storing audit logs is running and functioning properly. \nMonitoring these state transitions is essential for ensuring audit continuity \u2014 if the audit service is stopped or fails, no further audit data can be collected.\n",
+          "description": "Events that describe the operational state of a system's audit subsystem, such as when the audit service starts, stops, or encounters an error. \nThese events reflect whether the auditing process responsible for generating or storing audit logs is running and functioning properly. \nMonitoring these state transitions is essential for ensuring audit continuity - if the audit service is stopped or fails, no further audit data can be collected.\n",
           "class": "endpoint",
           "required_fields": [
             "vendor_event_action"
@@ -1940,11 +1940,11 @@
           "event_type_codes": {
             "00": {
               "name": "audit service started",
-              "description": "The system\u2019s auditing component or service has started successfully. \nThis indicates that audit collection and logging have resumed after being stopped or unavailable.\n"
+              "description": "The system's auditing component or service has started successfully. \nThis indicates that audit collection and logging have resumed after being stopped or unavailable.\n"
             },
             "01": {
               "name": "audit service stopped",
-              "description": "The system\u2019s auditing component or service has stopped. \nWhile this may occur during normal maintenance, it can also indicate that auditing has been disabled or disrupted.\n"
+              "description": "The system's auditing component or service has stopped. \nWhile this may occur during normal maintenance, it can also indicate that auditing has been disabled or disrupted.\n"
             },
             "02": {
               "name": "audit error",
@@ -1954,7 +1954,7 @@
         },
         "05": {
           "name": "policy",
-          "description": "Events that describe changes to the system\u2019s audit configuration or policies. \nAudit policy events occur when administrators modify which activities are audited, \nhow audit data is retained, or where it is stored. \nThese changes can significantly affect visibility and compliance posture \u2014 \nfor example, disabling process tracking or account logon auditing reduces the scope of collected evidence. \nPolicy change events should be closely monitored and correlated with administrative actions to detect unauthorized modifications.\n",
+          "description": "Events that describe changes to the system's audit configuration or policies. \nAudit policy events occur when administrators modify which activities are audited, \nhow audit data is retained, or where it is stored. \nThese changes can significantly affect visibility and compliance posture - \nfor example, disabling process tracking or account logon auditing reduces the scope of collected evidence. \nPolicy change events should be closely monitored and correlated with administrative actions to detect unauthorized modifications.\n",
           "class": "endpoint",
           "required_fields": [
             "vendor_event_action"
@@ -1970,7 +1970,7 @@
           "event_type_codes": {
             "00": {
               "name": "audit policy changed",
-              "description": "The system\u2019s audit configuration or policy was modified. \nThis may include enabling or disabling audit categories, changing log retention settings, or altering audit destinations. \nSuch changes can affect what events are captured and should be reviewed for authorization and compliance.\n"
+              "description": "The system's audit configuration or policy was modified. \nThis may include enabling or disabling audit categories, changing log retention settings, or altering audit destinations. \nSuch changes can affect what events are captured and should be reviewed for authorization and compliance.\n"
             }
           }
         },
@@ -2059,7 +2059,7 @@
         },
         "05": {
           "name": "state",
-          "description": "Events that describe the operational state or state transitions of named pipes. \nThese include successful or attempted connections between processes using pipes for communication. \nState events are important for understanding active IPC behavior \u2014 for example, \nwhen a process begins or ends communication through an existing pipe. \nTracking state changes can help detect unexpected or unauthorized interprocess connections.\n",
+          "description": "Events that describe the operational state or state transitions of named pipes. \nThese include successful or attempted connections between processes using pipes for communication. \nState events are important for understanding active IPC behavior - for example, \nwhen a process begins or ends communication through an existing pipe. \nTracking state changes can help detect unexpected or unauthorized interprocess connections.\n",
           "class": "endpoint",
           "required_fields": [],
           "recommended_fields": [],
@@ -2252,7 +2252,7 @@
           "event_type_codes": {
             "00": {
               "name": "registry value set",
-              "description": "A Windows registry value was set or overwritten. \nThis event occurs when an existing value\u2019s data is updated or replaced, \noften as part of configuration changes or software updates.\n"
+              "description": "A Windows registry value was set or overwritten. \nThis event occurs when an existing value's data is updated or replaced, \noften as part of configuration changes or software updates.\n"
             },
             "01": {
               "name": "registry value added",
@@ -2298,7 +2298,7 @@
         },
         "10": {
           "name": "object_renamed",
-          "description": "The Object Renamed subcategory represents events where a registry object\u2014either a key or a value\u2014has been renamed. \nThese events are relatively uncommon and typically occur when an application reorganizes configuration data \nor during system updates. \nFrom a security perspective, registry renames may also indicate attempts to conceal persistence mechanisms, \nrename autostart entries, or obfuscate known registry paths used by malware.\n",
+          "description": "The Object Renamed subcategory represents events where a registry object - either a key or a value - has been renamed. \nThese events are relatively uncommon and typically occur when an application reorganizes configuration data \nor during system updates. \nFrom a security perspective, registry renames may also indicate attempts to conceal persistence mechanisms, \nrename autostart entries, or obfuscate known registry paths used by malware.\n",
           "class": "endpoint",
           "required_fields": [],
           "recommended_fields": [],
@@ -2609,7 +2609,7 @@
     "dhcp": {
       "name": "dhcp",
       "code": "29",
-      "description": "The DHCP category models events related to the Dynamic Host Configuration Protocol (DHCP), \nwhich manages automatic assignment of IP addresses and network configuration parameters. \nThese events describe the interactions between DHCP clients and servers throughout the \nlease lifecycle \u2014 from discovery and offer to renewal and release. Monitoring DHCP activity \nsupports identification of rogue servers, unauthorized hosts, and changes in network topology.\n",
+      "description": "The DHCP category models events related to the Dynamic Host Configuration Protocol (DHCP), \nwhich manages automatic assignment of IP addresses and network configuration parameters. \nThese events describe the interactions between DHCP clients and servers throughout the \nlease lifecycle - from discovery and offer to renewal and release. Monitoring DHCP activity \nsupports identification of rogue servers, unauthorized hosts, and changes in network topology.\n",
       "required_fields": [],
       "recommended_fields": [],
       "optional_fields": [],
@@ -2685,7 +2685,7 @@
         },
         "03": {
           "name": "acknowledgement",
-          "description": "Events generated when a DHCP server acknowledges a client\u2019s request, finalizing the \nassignment of an IP address lease. This message completes the DHCP handshake and allows \nthe client to use the assigned configuration.\n",
+          "description": "Events generated when a DHCP server acknowledges a client's request, finalizing the \nassignment of an IP address lease. This message completes the DHCP handshake and allows \nthe client to use the assigned configuration.\n",
           "class": "protocol",
           "required_fields": [],
           "recommended_fields": [],
@@ -2699,7 +2699,7 @@
           "event_type_codes": {
             "00": {
               "name": "dhcp acknowledgement",
-              "description": "A DHCP server acknowledged a client\u2019s request, confirming the lease assignment."
+              "description": "A DHCP server acknowledged a client's request, confirming the lease assignment."
             }
           }
         },
@@ -2893,7 +2893,7 @@
       ]
     },
     "alert": {
-      "description": "## Overview\n\nThe `alert` fields represent metadata describing alerts or detections reported by security technologies such as intrusion detection systems, antivirus software, or other analytic components. These fields capture the details of *why* an event was identified as noteworthy, suspicious, or malicious, and define the contextual information that distinguishes alerts from normal telemetry.\n\nEach `alert` field provides a consistent structure for representing vendor-specific threat intelligence, classification, and versioning data. This supports reliable normalization of alerts across different security products and enables unified analysis, reporting, and threat correlation.\n\n## Design and Usage\n\nThe `alert` fields are **top-level** and are not appended to other field entities. They describe intrinsic alert metadata, including the alert\u2019s classification, the indicators that triggered it, and the signature or definition set version that produced the detection.\n\nKey design principles include:\n\n- **Interoperability:** Normalizes alert data across diverse products and log formats. \n- **Contextual clarity:** Encapsulates key identifying information about what caused the alert. \n- **Traceability:** Enables analysts to trace alerts back to their underlying detection logic. \n- **Version awareness:** Supports version tracking for detection content such as \n  antivirus definitions or intrusion detection signatures.\n\n## Common Use Cases\n\n- **Threat correlation** \u2014 Use `alert_category` and `alert_indicator` to align detections \n  from multiple sources.\n- **Detection analytics** \u2014 Filter or group alerts by `alert_definitions_version` to evaluate \n  detection coverage or outdated signature sets.\n- **Incident investigation** \u2014 Combine `alert_*` fields with `event_*` and `source_*` fields \n  to reconstruct what triggered an alert and where it originated.\n- **Reporting and trend analysis** \u2014 Aggregate alerts by category, indicator type, or version \n  to identify recurring threats or detection gaps.\n\n## Integration Context\n\nThe `alert` fields often appear alongside `event`, `network`, or `file` entities in normalized data. This combination provides both the *context* (event) and the *cause* (alert) of security-relevant detections, allowing for precise correlation, tuning, and enrichment.\n",
+      "description": "## Overview\n\nThe `alert` fields represent metadata describing alerts or detections reported by security technologies such as intrusion detection systems, antivirus software, or other analytic components. These fields capture the details of *why* an event was identified as noteworthy, suspicious, or malicious, and define the contextual information that distinguishes alerts from normal telemetry.\n\nEach `alert` field provides a consistent structure for representing vendor-specific threat intelligence, classification, and versioning data. This supports reliable normalization of alerts across different security products and enables unified analysis, reporting, and threat correlation.\n\n## Design and Usage\n\nThe `alert` fields are **top-level** and are not appended to other field entities. They describe intrinsic alert metadata, including the alert's classification, the indicators that triggered it, and the signature or definition set version that produced the detection.\n\nKey design principles include:\n\n- **Interoperability:** Normalizes alert data across diverse products and log formats. \n- **Contextual clarity:** Encapsulates key identifying information about what caused the alert. \n- **Traceability:** Enables analysts to trace alerts back to their underlying detection logic. \n- **Version awareness:** Supports version tracking for detection content such as \n  antivirus definitions or intrusion detection signatures.\n\n## Common Use Cases\n\n- **Threat correlation** - Use `alert_category` and `alert_indicator` to align detections \n  from multiple sources.\n- **Detection analytics** - Filter or group alerts by `alert_definitions_version` to evaluate \n  detection coverage or outdated signature sets.\n- **Incident investigation** - Combine `alert_*` fields with `event_*` and `source_*` fields \n  to reconstruct what triggered an alert and where it originated.\n- **Reporting and trend analysis** - Aggregate alerts by category, indicator type, or version \n  to identify recurring threats or detection gaps.\n\n## Integration Context\n\nThe `alert` fields often appear alongside `event`, `network`, or `file` entities in normalized data. This combination provides both the *context* (event) and the *cause* (alert) of security-relevant detections, allowing for precise correlation, tuning, and enrichment.\n",
       "entity_type": "top",
       "fields": [
         {
@@ -3061,7 +3061,7 @@
       ]
     },
     "destination": {
-      "description": "## Overview\n\nThe `destination` fields describe the target system, device, or endpoint involved in a network transaction, system interaction, or event correlation. These fields represent the entity that receives, hosts, or processes the action initiated by a source within telemetry data.\n\n## Design and Usage\n\n`destination` represents the endpoint context of an event and is used to capture identifying, network, and system-level attributes of the target environment. It provides a normalized view of where data, connections, or operations are directed \u2014 whether to a physical host, virtual machine, cloud service, or logical network zone. These fields are typically modeled symmetrically with the `source` entity to describe bidirectional communication or relational event structures.\n\n## Common Use Cases\n\n- Identifying the target host, application, or service involved in a network or system event.\n- Associating traffic or actions with specific regions, zones, or virtual systems.\n- Analyzing directional flow in network telemetry (for example, from `source` to `destination`).\n- Correlating activity across multi-tenant or segmented environments by destination IP, hostname, or virtual context.\n\n## Implementation Notes\n\nAs a top-level entity, `destination` defines a coherent object representing the receiving endpoint of a communication or operation.  It should be modeled independently of vendor-specific naming conventions and supports hierarchical mappings, including NAT, virtual system, and region metadata. `destination` fields commonly appear in conjunction with `source` to provide complete directional context for events within normalized telemetry schemas.  If a `source` is implied but not explicitly defined, corresponding `source` fields should be included to clarify event semantics and ensure consistent bidirectional modeling.\n",
+      "description": "## Overview\n\nThe `destination` fields describe the target system, device, or endpoint involved in a network transaction, system interaction, or event correlation. These fields represent the entity that receives, hosts, or processes the action initiated by a source within telemetry data.\n\n## Design and Usage\n\n`destination` represents the endpoint context of an event and is used to capture identifying, network, and system-level attributes of the target environment. It provides a normalized view of where data, connections, or operations are directed - whether to a physical host, virtual machine, cloud service, or logical network zone. These fields are typically modeled symmetrically with the `source` entity to describe bidirectional communication or relational event structures.\n\n## Common Use Cases\n\n- Identifying the target host, application, or service involved in a network or system event.\n- Associating traffic or actions with specific regions, zones, or virtual systems.\n- Analyzing directional flow in network telemetry (for example, from `source` to `destination`).\n- Correlating activity across multi-tenant or segmented environments by destination IP, hostname, or virtual context.\n\n## Implementation Notes\n\nAs a top-level entity, `destination` defines a coherent object representing the receiving endpoint of a communication or operation.  It should be modeled independently of vendor-specific naming conventions and supports hierarchical mappings, including NAT, virtual system, and region metadata. `destination` fields commonly appear in conjunction with `source` to provide complete directional context for events within normalized telemetry schemas.  If a `source` is implied but not explicitly defined, corresponding `source` fields should be included to clarify event semantics and ensure consistent bidirectional modeling.\n",
       "entity_type": "top",
       "fields": [
         {
@@ -3343,7 +3343,7 @@
       ]
     },
     "event": {
-      "description": "## Overview\n\nThe `event` fields represent the core metadata associated with any log message or security event. They describe *when, where, and how* an event occurred \u2014 providing the contextual foundation for correlation, sequencing, enrichment, and analytics across diverse log sources.\n\nEach field within the `event` entity captures a specific attribute of the log lifecycle, from when it was generated by the source system to when it was received and processed by a collector or SIEM. These fields serve as the canonical reference for temporal, structural, and contextual normalization across data sources. They also define lifecycle metadata that supports normalization across all other entity types such as `file`, `process`, `user`, and `network`.\n\n## Design and Usage\n\nThe `event` fields are **top-level** properties and are not appended to other fields. They are typically populated by the log source, collection agent, or processing pipeline. Key design principles include:\n\n- **Consistency:** Provides a unified event schema across products and log types.\n- **Traceability:** Enables end-to-end reconstruction of event flow (source \u2192 observer \u2192 collector).\n- **Temporal accuracy:** Separates creation, start, end, and received times for forensic clarity.\n- **Cross-platform support:** Applicable to operating systems, cloud services, applications, and network devices.\n\n## Common Use Cases\n\n- **Correlation and timeline reconstruction** \u2014 Use `event_start`, `event_end`, and `event_created` to sequence actions within or across systems.\n- **Data provenance tracking** \u2014 Combine `event_source`, `event_reporter`, and `event_observer_*` fields to identify the true origin of an event.\n- **Severity and outcome analysis** \u2014 Use `event_severity` and `event_outcome` for risk scoring, prioritization, and alert tuning.\n- **Forensic validation** \u2014 Cross-reference `event_code`, `event_id`, and `event_log_name` with vendor documentation or reference databases.\n\n## Implementation Notes\n\n### Event timing\n\n  - `event_created` represents *when the event actually occurred* or was created by the source.\n  - `event_received_time` represents *when the event was ingested* by a collector or SIEM.\n  - `event_start` and `event_end` provide a temporal range for duration-based activities.\n  - `event_sequence` establishes the exact ordering of events where the time fields alone cannot.\n\n### Identifiers\n\n  - `event_code` is numeric (e.g., Windows Event ID), enabling range-based queries.\n  - `event_id` is string-based and may include non-numeric vendor identifiers.\n  - `event_uid` provides a globally unique reference for deduplication and traceability.\n\n### Observer Fields\n\nThe `event_observer_*` fields represent the system that *monitored or inspected* the source (for example, an IDS inspecting network traffic). These distinguish between **event producer** and **event observer** roles in telemetry chains.\n\n## Summary\n\nThe `event` entity forms the backbone of the field schema. It defines a consistent, technology-agnostic vocabulary for describing when and where an event occurred, what action took place, how it was reported, and how its severity or outcome should be interpreted. Together, these fields enable accurate correlation, alerting, and investigative workflows across the entire telemetry pipeline.\n",
+      "description": "## Overview\n\nThe `event` fields represent the core metadata associated with any log message or security event. They describe *when, where, and how* an event occurred - providing the contextual foundation for correlation, sequencing, enrichment, and analytics across diverse log sources.\n\nEach field within the `event` entity captures a specific attribute of the log lifecycle, from when it was generated by the source system to when it was received and processed by a collector or SIEM. These fields serve as the canonical reference for temporal, structural, and contextual normalization across data sources. They also define lifecycle metadata that supports normalization across all other entity types such as `file`, `process`, `user`, and `network`.\n\n## Design and Usage\n\nThe `event` fields are **top-level** properties and are not appended to other fields. They are typically populated by the log source, collection agent, or processing pipeline. Key design principles include:\n\n- **Consistency:** Provides a unified event schema across products and log types.\n- **Traceability:** Enables end-to-end reconstruction of event flow (source -> observer -> collector).\n- **Temporal accuracy:** Separates creation, start, end, and received times for forensic clarity.\n- **Cross-platform support:** Applicable to operating systems, cloud services, applications, and network devices.\n\n## Common Use Cases\n\n- **Correlation and timeline reconstruction** - Use `event_start`, `event_end`, and `event_created` to sequence actions within or across systems.\n- **Data provenance tracking** - Combine `event_source`, `event_reporter`, and `event_observer_*` fields to identify the true origin of an event.\n- **Severity and outcome analysis** - Use `event_severity` and `event_outcome` for risk scoring, prioritization, and alert tuning.\n- **Forensic validation** - Cross-reference `event_code`, `event_id`, and `event_log_name` with vendor documentation or reference databases.\n\n## Implementation Notes\n\n### Event timing\n\n  - `event_created` represents *when the event actually occurred* or was created by the source.\n  - `event_received_time` represents *when the event was ingested* by a collector or SIEM.\n  - `event_start` and `event_end` provide a temporal range for duration-based activities.\n  - `event_sequence` establishes the exact ordering of events where the time fields alone cannot.\n\n### Identifiers\n\n  - `event_code` is numeric (e.g., Windows Event ID), enabling range-based queries.\n  - `event_id` is string-based and may include non-numeric vendor identifiers.\n  - `event_uid` provides a globally unique reference for deduplication and traceability.\n\n### Observer Fields\n\nThe `event_observer_*` fields represent the system that *monitored or inspected* the source (for example, an IDS inspecting network traffic). These distinguish between **event producer** and **event observer** roles in telemetry chains.\n\n## Summary\n\nThe `event` entity forms the backbone of the field schema. It defines a consistent, technology-agnostic vocabulary for describing when and where an event occurred, what action took place, how it was reported, and how its severity or outcome should be interpreted. Together, these fields enable accurate correlation, alerting, and investigative workflows across the entire telemetry pipeline.\n",
       "entity_type": "top",
       "fields": [
         {
@@ -3469,7 +3469,7 @@
         {
           "field_suffix": "source_product",
           "field_type": "keyword",
-          "description": "System responsible for generating the event, e.g. \u201cwindows,\u201d \u201cokta,\u201d etc.",
+          "description": "System responsible for generating the event, e.g. 'windows', 'okta', etc.",
           "example_values": "windows, linux, okta"
         },
         {
@@ -3481,7 +3481,7 @@
         {
           "field_suffix": "uid",
           "field_type": "keyword",
-          "description": "Unique identification associated with a single event/message (e.g. \u201crecord number\u201d from Windows event logs, a Graylog message ID).",
+          "description": "Unique identification associated with a single event/message (e.g. 'record number' from Windows event logs, a Graylog message ID).",
           "example_values": "1123523564, 0122e2b3-9923-11ea-ab51-061b68b4ca16"
         },
         {
@@ -3511,7 +3511,7 @@
       ]
     },
     "file": {
-      "description": "The `file` entity defines fields used to describe attributes of files observed in event logs. These fields capture details such as the file name, path, size, metadata, and properties that help analysts understand the role of a file in an event. For example, file_name records the file\u2019s name, file_path indicates where it was located in the filesystem, and file_size captures its size in bytes.\n\nAdditional fields can describe file-specific characteristics such as whether it was executable, which company created it, or when it was compiled. Together, these fields provide a consistent way to represent file-related activity across different platforms and log sources.\n",
+      "description": "The `file` entity defines fields used to describe attributes of files observed in event logs. These fields capture details such as the file name, path, size, metadata, and properties that help analysts understand the role of a file in an event. For example, file_name records the file's name, file_path indicates where it was located in the filesystem, and file_size captures its size in bytes.\n\nAdditional fields can describe file-specific characteristics such as whether it was executable, which company created it, or when it was compiled. Together, these fields provide a consistent way to represent file-related activity across different platforms and log sources.\n",
       "entity_type": "top",
       "fields": [
         {
@@ -4229,7 +4229,7 @@
       ]
     },
     "process": {
-      "description": "## Overview\n\nThe `process` fields describe properties of running or executed processes as observed in operating system or application telemetry. They represent identifiers, executable names, command-line details, file paths, integrity attributes, and related parent or target process information. These fields provide a normalized view of process creation, interaction, and lifecycle activity across different platforms.\n\n## Design and Usage\n\nThe `process` entity models the conceptual characteristics of a process independently of the operating system\u2019s internal implementation details. It captures observable attributes such as IDs, command-line arguments, execution paths, and hierarchical relationships between processes. This structure supports consistent interpretation of process activity, allowing correlation with user actions, security events, or system operations. Subfields referencing parent or target processes enable representation of process lineage and interactions.\n\n## Common Use Cases\n\n- Tracing process lineage to support investigations involving suspicious activity or unauthorized execution.\n- Identifying executed commands and process invocation parameters.\n- Correlating process events with authentication, privilege escalation, or policy evaluation.\n- Analyzing targeted process interactions such as injection, signaling, or termination attempts.\n\n## Implementation Notes\n\nAs a top-level entity, `process` represents a single executed or running process and may be linked to related entities through parent or target identifiers. Process identifiers and unique IDs may vary across platforms; therefore, modeling should emphasize stable identifiers when available. Fields capturing command line, path, and working directory help maintain relational integrity and clarify execution context. If vendor-specific identifiers or naming conventions are present, both standardized and source-specific forms may be included to preserve semantic accuracy.\n",
+      "description": "## Overview\n\nThe `process` fields describe properties of running or executed processes as observed in operating system or application telemetry. They represent identifiers, executable names, command-line details, file paths, integrity attributes, and related parent or target process information. These fields provide a normalized view of process creation, interaction, and lifecycle activity across different platforms.\n\n## Design and Usage\n\nThe `process` entity models the conceptual characteristics of a process independently of the operating system's internal implementation details. It captures observable attributes such as IDs, command-line arguments, execution paths, and hierarchical relationships between processes. This structure supports consistent interpretation of process activity, allowing correlation with user actions, security events, or system operations. Subfields referencing parent or target processes enable representation of process lineage and interactions.\n\n## Common Use Cases\n\n- Tracing process lineage to support investigations involving suspicious activity or unauthorized execution.\n- Identifying executed commands and process invocation parameters.\n- Correlating process events with authentication, privilege escalation, or policy evaluation.\n- Analyzing targeted process interactions such as injection, signaling, or termination attempts.\n\n## Implementation Notes\n\nAs a top-level entity, `process` represents a single executed or running process and may be linked to related entities through parent or target identifiers. Process identifiers and unique IDs may vary across platforms; therefore, modeling should emphasize stable identifiers when available. Fields capturing command line, path, and working directory help maintain relational integrity and clarify execution context. If vendor-specific identifiers or naming conventions are present, both standardized and source-specific forms may be included to preserve semantic accuracy.\n",
       "entity_type": "top",
       "fields": [
         {
@@ -4439,7 +4439,7 @@
       ]
     },
     "reserved": {
-      "description": "Reserved fields are top-level field names that are not prefixed by an entity name \u2014 they are used exactly as named on every normalized event. They are populated by Graylog itself (`timestamp`, `message`, `source`) or set directly by Illuminate content pack pipelines (`sdm_version`), and should not be reused or repurposed by pack authors for other purposes.\n",
+      "description": "Reserved fields are top-level field names that are not prefixed by an entity name - they are used exactly as named on every normalized event. They are populated by Graylog itself (`timestamp`, `message`, `source`) or set directly by Illuminate content pack pipelines (`sdm_version`), and should not be reused or repurposed by pack authors for other purposes.\n",
       "title": "Reserved Fields",
       "entity_type": "reserved",
       "fields": [
