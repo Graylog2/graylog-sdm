@@ -1,0 +1,28 @@
+type = "field_schema"
+
+# Per-entity MadCap config under the short key, which the plugin ignores today, so the
+# file page uses the default column order. See follow-up F16.
+[file]
+description = "The file involved in the event."
+entity_type = "top"
+
+[file.meta.plugin_config.MadcapHtmlOutput]
+field_column_order = ["description", "field_suffix", "field_type", "example_values"]
+
+[[file.fields]]
+field_suffix = "name"
+example_values = "report.pdf"
+field_type = "keyword"
+description = "File name."
+
+[[file.fields]]
+field_suffix = "path"
+example_values = "C:\\Temp\\report.pdf"
+field_type = "keyword"
+description = "Full file path."
+
+[[file.fields]]
+field_suffix = "size"
+example_values = "1024"
+field_type = "long"
+description = "File size in bytes."

@@ -1,0 +1,19 @@
+type = "field_schema"
+
+# Reserved entity: field_suffix is the literal field name, with no prefix.
+[reserved]
+title = "Reserved Fields"
+description = "Fields used exactly as named."
+entity_type = "reserved"
+
+[[reserved.fields]]
+field_suffix = "timestamp"
+example_values = "2026-01-01T00:00:00.000Z"
+field_type = "date"
+description = "Event time."
+
+[[reserved.fields]]
+field_suffix = "message"
+example_values = "A log line"
+field_type = "text"
+description = "The log message."

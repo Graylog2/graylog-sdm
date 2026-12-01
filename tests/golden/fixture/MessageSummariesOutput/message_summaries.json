@@ -1,0 +1,82 @@
+{
+  "summaries": {
+    "summaryTemplate": [
+      {
+        "template_id": "default",
+        "summary": "[{gim_event_type}] {source} - {message}",
+        "title": "Default",
+        "description": "Default message summary view."
+      },
+      {
+        "template_id": "accessCategory",
+        "summary": "[{gim_event_type}] user_name:{user_name} | host_hostname:{host_hostname}",
+        "title": "Access category template",
+        "description": "Access category message template."
+      }
+    ],
+    "indicatorTemplate": [
+      {
+        "default_indicator": "warning",
+        "indicator": "event_outcome",
+        "type": "eventOutcome",
+        "title": "Event outcome indicator",
+        "description": "Event outcome message summary indicator.",
+        "success": [
+          "success"
+        ],
+        "danger": [
+          "failure"
+        ],
+        "info": [],
+        "primary": [],
+        "warning": [],
+        "default": []
+      },
+      {
+        "default_indicator": "info",
+        "indicator": "event_outcome",
+        "type": "accessOutcome",
+        "title": "Access outcome indicator",
+        "description": "Sets every indicator list.",
+        "success": [
+          "success"
+        ],
+        "danger": [
+          "failure"
+        ],
+        "info": [
+          "unknown"
+        ],
+        "primary": [
+          "pending"
+        ],
+        "warning": [
+          "partial"
+        ],
+        "default": [
+          "other"
+        ]
+      }
+    ],
+    "summaryView": [
+      {
+        "title": "accessLoginSummary",
+        "description": "Access login.",
+        "summary_template": "summaryTemplate.accessCategory",
+        "indicator_template": "indicatorTemplate.accessOutcome",
+        "default_indicator": null,
+        "category": "access",
+        "sub_category": "login"
+      },
+      {
+        "title": "accessReadSummary",
+        "description": "Access read.",
+        "summary_template": "summaryTemplate.accessCategory",
+        "indicator_template": null,
+        "default_indicator": "default",
+        "category": "access",
+        "sub_category": "read"
+      }
+    ]
+  }
+}

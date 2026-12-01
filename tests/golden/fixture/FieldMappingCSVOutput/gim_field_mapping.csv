@@ -1,0 +1,30 @@
+gim_event_type_code,gim_event_class,gim_event_category,gim_event_subcategory,gim_event_type,Field Status,Field Name,Field Description,Field Data Type,Field Example
+400000,identity,access,access.login,login succeeded,required,event_outcome,Outcome of the event.,keyword,"success, failure"
+400000,identity,access,access.login,login succeeded,required,host_hostname,Host name.,keyword/lowercase,host01
+400000,identity,access,access.login,login succeeded,required,user_name,User name.,keyword,alice
+400000,identity,access,access.login,login succeeded,recommended,host_hostname,Host name.,keyword/lowercase,host01
+400000,identity,access,access.login,login succeeded,recommended,source,,,
+400000,identity,access,access.login,login succeeded,optional,file_hash_md5,MD5 hash.,keyword,4c583e00d47108f809282d5d595f5fb0
+400000,identity,access,access.login,login succeeded,optional,file_hash_sha256,SHA256 hash.,keyword,
+400001,identity,access,access.login,login failed,required,event_outcome,Outcome of the event.,keyword,"success, failure"
+400001,identity,access,access.login,login failed,required,host_hostname,Host name.,keyword/lowercase,host01
+400001,identity,access,access.login,login failed,required,user_name,User name.,keyword,alice
+400001,identity,access,access.login,login failed,recommended,host_hostname,Host name.,keyword/lowercase,host01
+400001,identity,access,access.login,login failed,recommended,source,,,
+400001,identity,access,access.login,login failed,optional,file_hash_md5,MD5 hash.,keyword,4c583e00d47108f809282d5d595f5fb0
+400001,identity,access,access.login,login failed,optional,file_hash_sha256,SHA256 hash.,keyword,
+400500,,access,access.read,file read,required,user_name,User name.,keyword,alice
+400500,,access,access.read,file read,recommended,file_path,Full file path.,keyword,C:\Temp\report.pdf
+400500,,access,access.read,file read,recommended,host_hostname,Host name.,keyword/lowercase,host01
+400500,,access,access.read,file read,optional,file_hash_md5,MD5 hash.,keyword,4c583e00d47108f809282d5d595f5fb0
+400500,,access,access.read,file read,optional,file_hash_sha256,SHA256 hash.,keyword,
+400500,,access,access.read,file read,optional,process_pid,Process ID.,integer,4242
+409999,identity,access,access.default,access event,required,user_name,User name.,keyword,alice
+409999,identity,access,access.default,access event,recommended,host_hostname,Host name.,keyword/lowercase,host01
+409999,identity,access,access.default,access event,optional,file_hash_md5,MD5 hash.,keyword,4c583e00d47108f809282d5d595f5fb0
+409999,identity,access,access.default,access event,optional,file_hash_sha256,SHA256 hash.,keyword,
+410100,network,transfer,transfer.upload,file uploaded,required,file_name,File name.,keyword,report.pdf
+410100,network,transfer,transfer.upload,file uploaded,recommended,file_size,File size in bytes.,long,1024
+410100,network,transfer,transfer.upload,file uploaded,recommended,process_hash_md5,MD5 hash.,keyword,4c583e00d47108f809282d5d595f5fb0
+410100,network,transfer,transfer.upload,file uploaded,recommended,process_hash_sha256,SHA256 hash.,keyword,
+419999,network,transfer,transfer.default,transfer event,required,file_name,File name.,keyword,report.pdf

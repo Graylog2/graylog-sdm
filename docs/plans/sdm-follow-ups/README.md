@@ -16,7 +16,7 @@ The migration is done (2026-11-20), so each Target below is for the remaining wo
 
 | # | Follow-up | Priority | Status | Target | Decision needed |
 |---|---|---|---|---|---|
-| F1 | Golden-file tests for all output plugins | High | Partly done | Fixture-based tests before tool refactors (F7 v2, F16) | No |
+| F1 | Golden-file tests for all output plugins | High | Done | | No |
 | F2 | Compatibility checker + enforced `sdm_version` bump | High | Open | After F8's deprecation fields | Yes: versioning policy |
 | F3 | Minimal CI from PR 2; branch protection now | High | Partly done | `generated-fresh` required after the Flare integration | No |
 | F4 | Safe writes for the MadCap output path | High | Done | | No |
@@ -36,6 +36,8 @@ The migration is done (2026-11-20), so each Target below is for the remaining wo
 | F18 | Log build errors once, at the CLI, instead of at every layer | Low | Done | | No |
 | F19 | Line numbers for `validate` violations, so annotations show inline in PR diffs | Low | Done | | No |
 | F20 | MadCap pages link resources at two different depths | Low | Done | | No |
+| F21 | MadCap `table` documentation sections render one cell per character | Low | Open | Any time | Yes: table content format |
+| F22 | MadCap fails on a schema field without `example_values` | Low | Open | Any time | No |
 
 ## Order and dependencies
 
@@ -70,6 +72,8 @@ Suggested order:
 **Done when:** a change to any plugin's output fails `pytest` until the golden files are updated in the same PR.
 
 **Status:** snapshots of the live-data output are planned for PR 2 (`02-package.md` step 12c). Still open: the snapshots built from a small fixed fixture dataset, which test plugin behavior independently of data changes.
+
+**Status:** done (2026-12-01). `tests/fixtures/golden_sdm/` is a small made-up SDM (three categories, seven schema entities) that covers each plugin's features: tier merging and stricter subcategories, wildcard and sub-field expansion, unchecked fields, summary views with both indicator kinds, and per-entity MadCap config under both the module-path key and the short key (F16). Its snapshots, MadCap included, are in `tests/golden/fixture/`; the live snapshots moved to `tests/golden/live/` unchanged. A test fails if a snapshot directory has no matching test. Found while building it, and left for separate fixes: F21 and F22.
 
 ## F2. Compatibility checker with an enforced `sdm_version` bump
 
@@ -338,3 +342,29 @@ At most one depth can be right for a given Flare project, so either the category
 **Decision needed:** the Flare project layout, from whoever maintains the Flare project.
 
 **Status:** done (2026-11-25). The Flare project moved into this repo (PR #14), and ADR 0007 puts the generated pages in `Content/SDM/`, one directory below it, so every page links `../../Resources`. `MadcapHtmlOutputConfig.resources_path` (default `../../Resources`, also set in `configs/madcap_html_output.toml`) is a Jinja global that every template and `render_table` read; the per-template settings are gone. Only the 21 category pages changed in the output. `tests/output_madcap/test_madcap_resource_links.py` checks that every stylesheet reference uses the configured path.
+
+## F21. MadCap `table` documentation sections render one cell per character
+
+**Problem:** a `documentation.sections` entry in `gim.config.toml` or `field_schema.config.toml` can have `type = "table"`. `SectionDefinition` requires its `content` to be a list of strings, but the `table` branch of `macros/top_level_page_sections.j2` treats `content` as a list of rows: the first item's characters become the header cells, and each later item's characters become one row's cells. A table section that passes validation therefore renders as a grid of single characters. No source file uses a table section today, so nothing renders wrong yet. Found while building the F1 fixture, which leaves table sections out for this reason.
+
+**Activity:**
+- Decide the table content format, then make the model and the template agree:
+  - a list of lists of strings (first list is the header), validated as such; or
+  - a list of strings with a cell separator (for example `|`), split in the template.
+- Add a `table` section to the F1 fixture (`tests/fixtures/golden_sdm/`) and refresh its snapshots.
+
+**Decision needed:** the table content format.
+
+**Done when:** a valid `table` section renders one cell per value, and the fixture snapshots show it.
+
+## F22. MadCap fails on a schema field without `example_values`
+
+**Problem:** `FieldSchemaField.example_values` is optional, so a schema field without it passes loading and validation. `MadcapHtmlOutput` then reads `field["example_values"]` while building the entity tables (`plugin.py`, around line 707) and the build fails with `KeyError: 'example_values'`. Every field in `src/sdm/` sets it, often to `""`, so the live build isn't affected. Found while building the F1 fixture, which sets `example_values = ""` on its field to avoid it.
+
+**Activity:**
+- Treat a missing `example_values` as empty in the MadCap plugin, matching the model, and check the other plugins handle it too (`FieldMappingCSVOutput` already does).
+- Remove `example_values = ""` from the fixture's `user_id` field, so the fixture covers the missing case, and refresh the snapshots. The rendered page should be unchanged.
+
+**Decision needed:** none. Making the field required instead would be an SDM authoring-rule change; the model already says it's optional.
+
+**Done when:** a build with a schema field that has no `example_values` succeeds, and its page shows an empty cell.

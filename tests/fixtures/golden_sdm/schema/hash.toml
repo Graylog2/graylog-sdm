@@ -1,0 +1,19 @@
+type = "field_schema"
+
+# Sub-field group appended to two top-level entities: file_hash_* and process_hash_*.
+[hash]
+description = "Hash values of the object described elsewhere in the event."
+entity_type = "sub"
+applies_to = ["file", "process"]
+
+[[hash.fields]]
+field_suffix = "md5"
+example_values = "4c583e00d47108f809282d5d595f5fb0"
+field_type = "keyword"
+description = "MD5 hash."
+
+[[hash.fields]]
+field_suffix = "sha256"
+example_values = ""
+field_type = "keyword"
+description = "SHA256 hash."

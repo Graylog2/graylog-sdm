@@ -1,0 +1,8 @@
+"gim_event_type_code","gim_category_data"
+000000,"gim_event_category=message,gim_event_subcategory=message.log_message,gim_event_type=message"
+400000,"gim_event_class=identity,gim_event_category=access,gim_event_subcategory=access.login,gim_event_type=login succeeded"
+400001,"gim_event_class=identity,gim_event_category=access,gim_event_subcategory=access.login,gim_event_type=login failed"
+400500,"gim_event_category=access,gim_event_subcategory=access.read,gim_event_type=file read"
+409999,"gim_event_class=identity,gim_event_category=access,gim_event_subcategory=access.default,gim_event_type=access event"
+410100,"gim_event_class=network,gim_event_category=transfer,gim_event_subcategory=transfer.upload,gim_event_type=file uploaded"
+419999,"gim_event_class=network,gim_event_category=transfer,gim_event_subcategory=transfer.default,gim_event_type=transfer event"

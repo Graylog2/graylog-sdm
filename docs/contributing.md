@@ -122,6 +122,15 @@ Run all commands from the repository root.
 
 Every `build-sdm` command also takes `--loglevel` and `--config_dir`.
 
+### Output snapshots
+
+`tests/test_golden_outputs.py` compares the build output with snapshots in `tests/golden/`, built from two source trees:
+
+- `tests/golden/live/`: the non-MadCap output of `src/sdm/`. A data change usually changes it.
+- `tests/golden/fixture/`: every plugin's output, MadCap included, built from the small fixed dataset in `tests/fixtures/golden_sdm/`. Only a change to `build-sdm` changes it, so a tool change shows up there even when the live data doesn't exercise it.
+
+If either set changes on purpose, refresh both with `uv run pytest tests/test_golden_outputs.py --update-golden` and commit `tests/golden/` with the change. To cover a new plugin behavior, add the smallest data to the fixture that exercises it (see its README).
+
 ### MadCap output
 
 - The MadCap HTML goes to `Content/SDM/` in the Flare project and is committed. This location comes from `output_dir` in `tools/build_sdm/configs/madcap_html_output.toml`, relative to the repository root.

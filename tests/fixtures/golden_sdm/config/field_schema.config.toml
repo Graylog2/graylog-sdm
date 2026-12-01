@@ -1,0 +1,25 @@
+type = "config"
+
+[field_schema_config]
+allowed_field_types = ["keyword", "keyword/lowercase", "text", "integer", "long", "date", "ip"]
+
+[field_schema_config.documentation]
+
+# Together with gim.config.toml, one section of each content type except "table", whose
+# template doesn't match its model yet (follow-up F21).
+[[field_schema_config.documentation.sections]]
+type = "paragraphs"
+section_header = "About the Fixture Schema"
+content = [
+    "First paragraph, with `inline code` and **bold** text.",
+    "Second paragraph.",
+]
+
+[[field_schema_config.documentation.sections]]
+type = "list_ordered"
+section_header = "Ordered List"
+content = ["First item", "Second item"]
+
+[[field_schema_config.documentation.sections]]
+type = "warning"
+content = "A warning box."

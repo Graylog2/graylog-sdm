@@ -1,0 +1,19 @@
+type = "config"
+
+[gim_config]
+
+[gim_config.documentation]
+
+[[gim_config.documentation.sections]]
+type = "paragraphs"
+section_header = "About the Fixture GIM"
+content = ["A paragraph with a [link](https://example.com)."]
+
+[[gim_config.documentation.sections]]
+type = "list_unordered"
+content = ["First bullet", "Second bullet"]
+
+[[gim_config.documentation.sections]]
+type = "hint"
+section_header = "Hint"
+content = "A hint box."

@@ -1,0 +1,11 @@
+type = "field_schema"
+
+[process]
+description = "The process involved in the event."
+entity_type = "top"
+
+[[process.fields]]
+field_suffix = "pid"
+example_values = "4242"
+field_type = "integer"
+description = "Process ID."

@@ -1,0 +1,39 @@
+type = "gim"
+
+# The base category: a summary template, and an indicator template that sets only
+# success and danger (the other indicator lists stay unset).
+[message]
+name = "message"
+code = "00"
+description = "Basic messages."
+required_fields = []
+recommended_fields = []
+optional_fields = []
+
+[[message.summaries]]
+template_id = "default"
+title = "Default"
+description = "Default message summary view."
+summary = "[{gim_event_type}] {source} - {message}"
+
+[[message.indicators]]
+type = "eventOutcome"
+title = "Event outcome indicator"
+description = "Event outcome message summary indicator."
+success = ["success"]
+danger = ["failure"]
+indicator = "event_outcome"
+default_indicator = "warning"
+
+[message.subcategories]
+
+[message.subcategories.00]
+name = "log_message"
+description = "Log message."
+required_fields = []
+recommended_fields = []
+optional_fields = []
+
+[message.subcategories.00.event_type_codes]
+00.name = "message"
+00.description = "Log message."

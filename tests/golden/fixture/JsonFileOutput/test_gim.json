@@ -1,0 +1,453 @@
+{
+  "config": {
+    "field_schema_config": {
+      "allowed_field_types": [
+        "keyword",
+        "keyword/lowercase",
+        "text",
+        "integer",
+        "long",
+        "date",
+        "ip"
+      ],
+      "documentation": {
+        "sections": [
+          {
+            "type": "paragraphs",
+            "section_header": "About the Fixture Schema",
+            "content": [
+              "First paragraph, with `inline code` and **bold** text.",
+              "Second paragraph."
+            ]
+          },
+          {
+            "type": "list_ordered",
+            "section_header": "Ordered List",
+            "content": [
+              "First item",
+              "Second item"
+            ]
+          },
+          {
+            "type": "warning",
+            "content": "A warning box."
+          }
+        ]
+      }
+    },
+    "gim_config": {
+      "documentation": {
+        "sections": [
+          {
+            "type": "paragraphs",
+            "section_header": "About the Fixture GIM",
+            "content": [
+              "A paragraph with a [link](https://example.com)."
+            ]
+          },
+          {
+            "type": "list_unordered",
+            "content": [
+              "First bullet",
+              "Second bullet"
+            ]
+          },
+          {
+            "type": "hint",
+            "section_header": "Hint",
+            "content": "A hint box."
+          }
+        ]
+      }
+    },
+    "sdm_version": {
+      "current_version": "1.2.3"
+    },
+    "gim_dir": "tests/fixtures/golden_sdm"
+  },
+  "gim": {
+    "message": {
+      "name": "message",
+      "code": "00",
+      "description": "Basic messages.",
+      "required_fields": [],
+      "recommended_fields": [],
+      "optional_fields": [],
+      "summaries": [
+        {
+          "template_id": "default",
+          "title": "Default",
+          "description": "Default message summary view.",
+          "summary": "[{gim_event_type}] {source} - {message}"
+        }
+      ],
+      "indicators": [
+        {
+          "type": "eventOutcome",
+          "title": "Event outcome indicator",
+          "description": "Event outcome message summary indicator.",
+          "indicator": "event_outcome",
+          "danger": [
+            "failure"
+          ],
+          "success": [
+            "success"
+          ],
+          "info": [],
+          "warning": [],
+          "primary": [],
+          "default": [],
+          "default_indicator": "warning"
+        }
+      ],
+      "subcategories": {
+        "00": {
+          "name": "log_message",
+          "description": "Log message.",
+          "required_fields": [],
+          "recommended_fields": [],
+          "optional_fields": [],
+          "event_type_codes": {
+            "00": {
+              "name": "message",
+              "description": "Log message."
+            }
+          }
+        }
+      }
+    },
+    "access": {
+      "name": "access",
+      "code": "40",
+      "description": "The Access category covers made-up access events for the golden tests.\n\n- It uses a **list**,\n- `inline code`, and *emphasis*.\n",
+      "required_fields": [
+        "user_name"
+      ],
+      "recommended_fields": [
+        "host_hostname"
+      ],
+      "optional_fields": [
+        "file_hash_*"
+      ],
+      "summaries": [
+        {
+          "template_id": "accessCategory",
+          "title": "Access category template",
+          "description": "Access category message template.",
+          "summary": "[{gim_event_type}] user_name:{user_name} | host_hostname:{host_hostname}"
+        }
+      ],
+      "indicators": [
+        {
+          "type": "accessOutcome",
+          "title": "Access outcome indicator",
+          "description": "Sets every indicator list.",
+          "indicator": "event_outcome",
+          "danger": [
+            "failure"
+          ],
+          "success": [
+            "success"
+          ],
+          "info": [
+            "unknown"
+          ],
+          "warning": [
+            "partial"
+          ],
+          "primary": [
+            "pending"
+          ],
+          "default": [
+            "other"
+          ],
+          "default_indicator": "info"
+        }
+      ],
+      "subcategories": {
+        "00": {
+          "name": "login",
+          "description": "A user logged in.",
+          "class": "identity",
+          "required_fields": [
+            "host_hostname",
+            "event_outcome"
+          ],
+          "recommended_fields": [
+            "source"
+          ],
+          "optional_fields": [],
+          "summary": {
+            "title": "accessLoginSummary",
+            "description": "Access login.",
+            "summary_template": "summaryTemplate.accessCategory",
+            "indicator_template": "indicatorTemplate.accessOutcome"
+          },
+          "event_type_codes": {
+            "00": {
+              "name": "login succeeded",
+              "description": "A login succeeded."
+            },
+            "01": {
+              "name": "login failed",
+              "description": "A login failed."
+            }
+          }
+        },
+        "05": {
+          "name": "read",
+          "description": "A file was read.",
+          "required_fields": [],
+          "recommended_fields": [
+            "file_path"
+          ],
+          "optional_fields": [
+            "process_pid"
+          ],
+          "summary": {
+            "title": "accessReadSummary",
+            "description": "Access read.",
+            "summary_template": "summaryTemplate.accessCategory",
+            "default_indicator": "default"
+          },
+          "event_type_codes": {
+            "00": {
+              "name": "file read",
+              "description": "A file was read."
+            }
+          }
+        },
+        "99": {
+          "name": "default",
+          "description": "Access events that fit no other subcategory.",
+          "class": "identity",
+          "required_fields": [],
+          "recommended_fields": [],
+          "optional_fields": [],
+          "event_type_codes": {
+            "99": {
+              "name": "access event",
+              "description": "A generic access event."
+            }
+          }
+        }
+      }
+    },
+    "transfer": {
+      "name": "transfer",
+      "code": "41",
+      "description": "Made-up file transfer events.",
+      "required_fields": [
+        "file_name"
+      ],
+      "recommended_fields": [],
+      "optional_fields": [],
+      "summaries": [],
+      "indicators": [],
+      "subcategories": {
+        "01": {
+          "name": "upload",
+          "description": "A file was uploaded.",
+          "class": "network",
+          "required_fields": [],
+          "recommended_fields": [
+            "file_size",
+            "process_hash_*"
+          ],
+          "optional_fields": [],
+          "event_type_codes": {
+            "00": {
+              "name": "file uploaded",
+              "description": "A file was uploaded."
+            }
+          }
+        },
+        "99": {
+          "name": "default",
+          "description": "Transfer events that fit no other subcategory.",
+          "class": "network",
+          "required_fields": [],
+          "recommended_fields": [],
+          "optional_fields": [],
+          "event_type_codes": {
+            "99": {
+              "name": "transfer event",
+              "description": "A generic transfer event."
+            }
+          }
+        }
+      }
+    }
+  },
+  "field_schema": {
+    "event": {
+      "description": "Event metadata.",
+      "entity_type": "top",
+      "fields": [
+        {
+          "field_suffix": "outcome",
+          "field_type": "keyword",
+          "description": "Outcome of the event.",
+          "example_values": "success, failure"
+        }
+      ]
+    },
+    "file": {
+      "description": "The file involved in the event.",
+      "entity_type": "top",
+      "fields": [
+        {
+          "field_suffix": "name",
+          "field_type": "keyword",
+          "description": "File name.",
+          "example_values": "report.pdf"
+        },
+        {
+          "field_suffix": "path",
+          "field_type": "keyword",
+          "description": "Full file path.",
+          "example_values": "C:\\Temp\\report.pdf"
+        },
+        {
+          "field_suffix": "size",
+          "field_type": "long",
+          "description": "File size in bytes.",
+          "example_values": "1024"
+        }
+      ],
+      "meta": {
+        "plugin_config": {
+          "MadcapHtmlOutput": {
+            "field_column_order": [
+              "description",
+              "field_suffix",
+              "field_type",
+              "example_values"
+            ]
+          }
+        }
+      }
+    },
+    "hash": {
+      "description": "Hash values of the object described elsewhere in the event.",
+      "entity_type": "sub",
+      "fields": [
+        {
+          "field_suffix": "md5",
+          "field_type": "keyword",
+          "description": "MD5 hash.",
+          "example_values": "4c583e00d47108f809282d5d595f5fb0"
+        },
+        {
+          "field_suffix": "sha256",
+          "field_type": "keyword",
+          "description": "SHA256 hash.",
+          "example_values": ""
+        }
+      ],
+      "applies_to": [
+        "file",
+        "process"
+      ]
+    },
+    "host": {
+      "description": "The host involved in the event.",
+      "entity_type": "top",
+      "fields": [
+        {
+          "field_suffix": "hostname",
+          "field_type": "keyword/lowercase",
+          "description": "Host name.",
+          "example_values": "host01"
+        },
+        {
+          "field_suffix": "ip",
+          "field_type": "ip",
+          "description": "Host IP address.",
+          "example_values": "10.0.0.1"
+        }
+      ]
+    },
+    "process": {
+      "description": "The process involved in the event.",
+      "entity_type": "top",
+      "fields": [
+        {
+          "field_suffix": "pid",
+          "field_type": "integer",
+          "description": "Process ID.",
+          "example_values": "4242"
+        }
+      ]
+    },
+    "reserved": {
+      "description": "Fields used exactly as named.",
+      "title": "Reserved Fields",
+      "entity_type": "reserved",
+      "fields": [
+        {
+          "field_suffix": "timestamp",
+          "field_type": "date",
+          "description": "Event time.",
+          "example_values": "2026-01-01T00:00:00.000Z"
+        },
+        {
+          "field_suffix": "message",
+          "field_type": "text",
+          "description": "The log message.",
+          "example_values": "A log line"
+        }
+      ]
+    },
+    "user": {
+      "description": "The user involved in the event.",
+      "entity_type": "top",
+      "fields": [
+        {
+          "field_suffix": "name",
+          "field_type": "keyword",
+          "description": "User name.",
+          "example_values": "alice"
+        },
+        {
+          "field_suffix": "id",
+          "field_type": "keyword",
+          "description": "User ID, with empty example values.",
+          "example_values": ""
+        }
+      ],
+      "meta": {
+        "plugin_config": {
+          "build_sdm.output_plugins.madcap_html_output.plugin.MadcapHtmlOutput": {
+            "field_column_order": [
+              "field_suffix",
+              "description",
+              "example_values",
+              "field_type"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "config_output_plugin": {
+    "plugin": {
+      "build_sdm.output_plugins.madcap_html_output.plugin.MadcapHtmlOutput": {
+        "gim": {
+          "title": "Graylog Information Model (GIM) Categories Reference",
+          "intro": "This section provides documentation for each GIM category and its usage context.\n",
+          "template": "gim_category_top_template.j2",
+          "output_filename": "Graylog_Entity_Categories.html",
+          "html_output_subdir": "Graylog Information Models"
+        },
+        "field_schema": {
+          "title": "Field Schema Reference",
+          "intro": "This section provides descriptions and formats for schema fields used in normalized events.",
+          "template": "field_schema_top_template.j2",
+          "output_filename": "Graylog_Schema_entities.html",
+          "html_output_subdir": "Field Schema Entities"
+        }
+      }
+    }
+  }
+}
