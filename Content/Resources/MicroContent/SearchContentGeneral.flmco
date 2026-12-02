@@ -1,0 +1,135 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<MicroContentSet
+  Comment="Default micro content set." xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd"
+  MadCap:isSortedByPhrase="True">
+  <MicroContent
+    id="what-is-micro-content">
+    <MicroContentPhrase>Security</MicroContentPhrase>
+    <MicroContentPhrase>Tell me about micro content</MicroContentPhrase>
+    <MicroContentPhrase>Graylog Security</MicroContentPhrase>
+    <MicroContentResponse>
+      <xhtml:html xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        <xhtml:body>
+          <xhtml:h1>Graylog Security</xhtml:h1>
+          <xhtml:p>
+            <xhtml:a
+              xhtml:href="../../../../GraylogDocsSource1/Content/What More Can Graylog Do For Me/Graylog Security.html">Graylog Security</xhtml:a> is a scalable cyber security solution that combines Security Information and Event Management (SIEM), threat intelligence, and anomaly detection capabilities to help your security professionals simplify identifying, researching, and responding to cyber threats while continuously strengthening your security posture.</xhtml:p>
+        </xhtml:body>
+      </xhtml:html>
+    </MicroContentResponse>
+  </MicroContent>
+  <MicroContent
+    id="install">
+    <MicroContentPhrase>Install</MicroContentPhrase>
+    <MicroContentResponse>
+      <xhtml:html xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        <xhtml:body>
+          <xhtml:p>The Graylog server application is compatible with the following operating systems:</xhtml:p>
+          <xhtml:ul>
+            <xhtml:li>
+              <xhtml:p>
+                <xhtml:a
+                  xhtml:href="../../../../GraylogDocsSource1/Content/Downloading and Installing Graylog/Debian Installation.htm">Debian 11 and 12</xhtml:a>
+              </xhtml:p>
+            </xhtml:li>
+            <xhtml:li>
+              <xhtml:p>
+                <xhtml:a
+                  xhtml:href="../../../../GraylogDocsSource1/Content/Downloading and Installing Graylog/Ubuntu Installation.htm">Ubuntu 22.04 and 24.04</xhtml:a>
+              </xhtml:p>
+            </xhtml:li>
+            <xhtml:li>
+              <xhtml:p>
+                <xhtml:a
+                  xhtml:href="../../../../GraylogDocsSource1/Content/Downloading and Installing Graylog/Red Hat Installation.htm">Red Hat Enterprise Linux 7-9 and compatible (AlmaLinux, Rocky Linux, etc.)</xhtml:a>
+              </xhtml:p>
+            </xhtml:li>
+            <xhtml:li>
+              <xhtml:p>
+                <xhtml:a
+                  xhtml:href="../../../../GraylogDocsSource1/Content/Downloading and Installing Graylog/SUSE Installation.htm">SUSE Linux Enterprise Server 12, 15</xhtml:a>
+              </xhtml:p>
+            </xhtml:li>
+          </xhtml:ul>
+          <xhtml:p>Graylog may also be run in a <xhtml:a
+              xhtml:href="../../../../GraylogDocsSource1/Content/Downloading and Installing Graylog/Graylog and Docker.htm">Docker</xhtml:a> container. </xhtml:p>
+        </xhtml:body>
+      </xhtml:html>
+    </MicroContentResponse>
+  </MicroContent>
+  <MicroContent
+    id="api">
+    <MicroContentPhrase>API</MicroContentPhrase>
+    <MicroContentResponse>
+      <xhtml:html xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        <xhtml:body>
+          <xhtml:h1>Graylog REST API</xhtml:h1>
+          <xhtml:p>The <xhtml:a
+              xhtml:href="../../../../GraylogDocsSource1/Content/Setting Up Graylog/Rest API.html">Graylog REST API</xhtml:a> is an interface that allows users to interact with Graylog programmatically. It enables users to perform various operations such as searching for logs, creating dashboards, managing users, and more through HTTP requests. By using the REST API, users can automate tasks and integrate Graylog with other systems effectively.</xhtml:p>
+        </xhtml:body>
+      </xhtml:html>
+    </MicroContentResponse>
+  </MicroContent>
+  <MicroContent
+    id="sidecar">
+    <MicroContentPhrase>Sidecar</MicroContentPhrase>
+    <MicroContentResponse>
+      <xhtml:html xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        <xhtml:body>
+          <xhtml:h1>Graylog Sidecar</xhtml:h1>
+          <xhtml:p>
+            <xhtml:a
+              xhtml:href="../../../../GraylogDocsSource1/Content/Getting in Log Data/Graylog Sidecar.html">Graylog Sidecar</xhtml:a> can be used to manage log collectors on various servers. It simplifies the configuration of log collectors and ensures that the logs are forwarded to a Graylog server efficiently. The Sidecar is particularly helpful in managing the log collection configuration for different log sources such as Windows Event Logs, text files, and other services on remote servers. It streamlines the process of centralizing and analyzing logs within a Graylog environment.</xhtml:p>
+        </xhtml:body>
+      </xhtml:html>
+    </MicroContentResponse>
+  </MicroContent>
+  <MicroContent
+    id="gelf">
+    <MicroContentPhrase>GELF</MicroContentPhrase>
+    <MicroContentResponse>
+      <xhtml:html xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        <xhtml:body>
+          <xhtml:h1>GELF</xhtml:h1>
+          <xhtml:p>
+            <xhtml:a
+              xhtml:href="../../../../GraylogDocsSource1/Content/Getting in Log Data/GELF.html">Graylog Extended Log Format (GELF)</xhtml:a> is a structured, JSON-based log format that allows for more detailed and structured log messages compared to traditional plain text logs. GELF includes additional fields such as timestamps, severity levels, host information, and additional structured data, providing more context and making it easier to analyze and search logs within Graylog. </xhtml:p>
+        </xhtml:body>
+      </xhtml:html>
+    </MicroContentResponse>
+  </MicroContent>
+  <MicroContent
+    id="query">
+    <MicroContentPhrase>Query</MicroContentPhrase>
+    <MicroContentResponse>
+      <xhtml:html xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        <xhtml:body>
+          <xhtml:h1>Search Queries </xhtml:h1>
+          <xhtml:p>The <xhtml:a
+              xhtml:href="../../../../GraylogDocsSource1/Content/Making Sense of Your Log Data/How to Search Your Log Data.html">Search</xhtml:a> page serves as the central hub of Graylog, where you can execute searches (queries) and visualize the results using a wide range of <xhtml:a
+              xhtml:href="../../../../GraylogDocsSource1/Content/Interacting With Your Log Data/Widgets.html">widgets</xhtml:a>. Any search can also be <xhtml:a
+              xhtml:href="../../../../GraylogDocsSource1/Content/Making Sense of Your Log Data/Saved Searches.html">saved</xhtml:a> or exported as a <xhtml:a
+              xhtml:href="../../../../GraylogDocsSource1/Content/Interacting With Your Log Data/Dashboards.html">dashboard</xhtml:a>, allowing for easy reuse of specific search configurations. <xhtml:a
+              xhtml:href="../../../../GraylogDocsSource1/Content/Making Sense of Your Log Data/How to Search Your Log Data.html">Search syntax</xhtml:a> in Graylog is similar to Lucene syntax. </xhtml:p>
+        </xhtml:body>
+      </xhtml:html>
+    </MicroContentResponse>
+  </MicroContent>
+  <MicroContent
+    id="extractors">
+    <MicroContentPhrase>Extractors</MicroContentPhrase>
+    <MicroContentPhrase>Extractor</MicroContentPhrase>
+    <MicroContentResponse>
+      <xhtml:html xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        <xhtml:body>
+          <xhtml:h1>Extractors </xhtml:h1>
+          <xhtml:p>
+            <xhtml:a
+              xhtml:href="../../../../GraylogDocsSource1/Content/Making Sense of Your Log Data/Extractors.htm"
+              xhtml:style="color: #45494c; text-decoration: none;">Extractors</xhtml:a> are a legacy feature of Graylog, initially used to process and parse log messages as they are ingested. It is recommended that you utilize <xhtml:a
+              xhtml:href="../../../../GraylogDocsSource1/Content/Making Sense of Your Log Data/Pipelines.html">pipelines</xhtml:a> instead, which are a more robust and customizable method for centralized message processing. Pipelines provide flexibility, support conditional logic, and can operate across multiple inputs. </xhtml:p>
+        </xhtml:body>
+      </xhtml:html>
+    </MicroContentResponse>
+  </MicroContent>
+</MicroContentSet>

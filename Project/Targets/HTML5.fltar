@@ -22,7 +22,7 @@
   MoveOutputContentToRoot="true"
   EnableSitemap="true"
   SitemapWebUrl="https://go2docs.graylog.org/current/"
-  OutputAnalyticsServer="https://api.madcapcentral.com/"
+  OutputAnalyticsServer="https://grayloginc.api.madcapflare.com/"
   LiveHelpType="Central"
   OutputAnalyticsKey="a843a72e-f8cd-463c-88c3-95cd9458e691"
   OutputAnalyticsLicenseId="22959">
