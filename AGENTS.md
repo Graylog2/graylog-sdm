@@ -66,15 +66,15 @@ Before claiming work is done, run the commands above that are available and conf
 
 ## CI
 
-`.github/workflows/ci.yml` runs on every PR into `main`, on every push to `main`, and on demand. CI never commits; fix failures locally and push. Retargeting a PR to `main` doesn't start a run; push a commit, or close and reopen the PR. Each job, and how to reproduce it locally:
+`.github/workflows/ci.yml` runs on every PR into `main` or a version branch (`7.1`, `10.3`: digits, a dot, digits), on every push to those branches, and on demand. CI never commits; fix failures locally and push. Retargeting a PR doesn't start a run; push a commit, or close and reopen the PR. Each job, and how to reproduce it locally:
 
 | Job | Runs | Locally |
 |---|---|---|
-| `data-lint` | TOML formatting, then `validate` against the PR's base branch (on a push to `main`, the commit before the push) | `uv run taplo fmt --check` and `uv run build-sdm validate --base-ref origin/main` |
+| `data-lint` | TOML formatting, then `validate` against the PR's base branch (on a push, the commit before the push) | `uv run taplo fmt --check` and `uv run build-sdm validate --base-ref origin/main` (or `origin/<version>` for a PR into a version branch) |
 | `generated-fresh` | `check-generated`; on failure, the fix goes in the job summary | `uv run build-sdm check-generated` |
 | `python-qa` | ruff, ruff format, mypy, pytest | `uv run ruff check`, `uv run ruff format --check`, `uv run mypy`, `uv run pytest` |
 
-`main` requires `data-lint` and `python-qa` to pass on a branch that is up to date with `main`; `generated-fresh` is not required yet (follow-up F3). Don't merge with `generated-fresh` failing either. When another PR merges first, GitHub blocks yours as out of date. Either use "Update with rebase" on the PR, which rebases and pushes for you, or locally run `git fetch origin`, `git rebase origin/main` and `git push --force-with-lease`. Either way CI runs again.
+`main` and the version branches require `data-lint` and `python-qa` to pass on a branch that is up to date with the PR's base branch; `generated-fresh` is not required yet (follow-up F3). Don't merge with `generated-fresh` failing either. When another PR merges first, GitHub blocks yours as out of date. Either use "Update with rebase" on the PR, which rebases and pushes for you, or locally run `git fetch origin`, `git rebase origin/<base>` (`origin/main`, `origin/7.1`, ...) and `git push --force-with-lease`. Either way CI runs again.
 
 Keep the job names stable: required status checks select jobs by name. If a required job is renamed, GitHub keeps waiting for the old name and every PR stays blocked, so a rename must update the required checks in the same change.
 
