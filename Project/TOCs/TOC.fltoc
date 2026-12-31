@@ -2,6 +2,9 @@
 <CatapultToc
   Version="1" xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
   <TocEntry
+    Title="[%=System.LinkedTitle%]"
+    Link="/Content/What Is SDM/What Is SDM.htm" xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" />
+  <TocEntry
     Title="Field Schema Entities"
     Link="/Content/SDM/Field Schema Entities/Graylog_Schema_entities.html">
     <TocEntry

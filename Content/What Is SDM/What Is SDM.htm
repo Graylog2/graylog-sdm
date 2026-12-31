@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+    <!-- topic-type: concept -->
+    <head>
+        <meta name="description" content="Learn how the Graylog Security Data Model standardizes field names and event categories so content works across log sources." MadCap:metaTagSet="ContentMgmt.flmeta" />
+    </head>
+    <body>
+        <h1>What Is the Security Data Model</h1>
+        <p>The Security Data Model (SDM) defines a standard structure, meaning, and classification for security-relevant log data in Graylog. It gives events from different vendors and platforms a common language. As a result, searches, dashboards, alerts, and reports work across all your log sources without custom logic for each one. This article explains the components of the SDM and how Graylog uses them.</p>
+        <h2>Field Schema</h2>
+        <p>The field schema defines the standard field names Graylog uses to normalize log data. Without a schema, two sources can use different names for the same value, such as <code class="linecode">src_ip</code> and <code class="linecode">client_address</code>. The schema maps both to one name.</p>
+        <p>Each field name combines an entity with a property, joined by an underscore. An entity is a common object such as a source, destination, user, process, or file. A property describes that entity, such as its IP address or hostname. For example, <code class="linecode">source_ip</code> is the IP address of the system that started the network traffic. Similarly, <code class="linecode">destination_hostname</code> is the hostname of the target system.</p>
+        <p>A small set of reserved fields carry no entity prefix. Graylog populates <code class="linecode">timestamp</code>, <code class="linecode">message</code>, and <code class="linecode">source</code> on every event. The <code class="linecode">sdm_version</code> field records which version of the SDM an event's normalized fields follow.</p>
+        <p>For more information about the field schema, see <a href="../SDM/Field Schema Entities/Graylog_Schema_entities.html">Field Schema Reference</a>.</p>
+        <h2>Graylog Information Model</h2>
+        <p>The Graylog Information Model (GIM) classifies events by what happened, regardless of how a vendor logs it. GIM groups events into categories by security function, such as authentication, identity and access management, and network activity. Each category contains subcategories, and each subcategory defines event types with numeric codes. For example, the authentication category includes a logon subcategory, and session reconnect is one of its event types.</p>
+        <p>Each subcategory also sets which schema fields its events use. Fields fall into three tiers:</p>
+        <ul>
+            <li>
+                <p><b>Required:</b> Fields present for nearly every source. Content relies on these fields to work consistently.</p>
+            </li>
+            <li>
+                <p><b>Recommended:</b> Fields that are often available and add context when present.</p>
+            </li>
+            <li>
+                <p><b>Optional:</b> Fields that preserve vendor-specific or environment-specific detail.</p>
+            </li>
+        </ul>
+        <p>For more information about GIM, see <a href="../SDM/Graylog Information Models/Graylog_Entity_Categories.html">Graylog Information Model (GIM) Categories Reference</a>.</p>
+        <h2>Reserved Values and Shared Definitions</h2>
+        <p>The SDM also defines reserved values and shared definitions. Reserved values include stream categories, tags, and asset categories for users and devices. Shared definitions cover key terms and security concepts. Together, they keep security terminology consistent across Graylog features.</p>
+        <h2>How Graylog Uses the SDM</h2>
+        <p>Graylog Illuminate content is built on the SDM. That content includes dashboards, reports, and alerts. Illuminate content packs normalize incoming events to the field schema and assign GIM event types. Normalized data also supports investigations. You can pivot on shared fields such as user, source, destination, and outcome across authentication, IAM, and network activity.</p>
+        <h2>Further Reading</h2>
+        <ul>
+            <li>
+                <p><a href="../SDM/Field Schema Entities/Graylog_Schema_entities.html">Field Schema Reference</a>
+                </p>
+            </li>
+            <li>
+                <p><a href="../SDM/Graylog Information Models/Graylog_Entity_Categories.html">Graylog Information Model (GIM) Categories Reference</a>
+                </p>
+            </li>
+        </ul>
+    </body>
+</html>
